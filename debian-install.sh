@@ -150,18 +150,19 @@ EOF
 # -------------------------
 # terminal utilities
 sudo apt install \
+	foot \
 	zoxide \
 	eza \
 	fzf \
-  fd-find \
+	fd-find \
 	starship \
 	fastfetch \
 	bat \
 	ncdu \
 	ripgrep \
-  tree \
-  tealdeer \
-  rsync
+	tree \
+	tealdeer \
+	rsync
 
 # neovim 
 sudo apt install \
