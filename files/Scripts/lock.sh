@@ -10,12 +10,12 @@ if [ -d "$WALLPAPER_DIR" ] && [ -n "$FD" ]; then
 fi
 
 if [ -n "$img" ]; then
-  exec swaylock -e -F -i "$img" -s fill \
+  exec swaylock -F -i "$img" -s fill \
     --inside-color       "${LOCK_INIT_COLOR:-282727}" \
     --inside-ver-color   "${LOCK_INPUT_COLOR:-2b3328}" \
     --inside-wrong-color "${LOCK_FAIL_COLOR:-43242b}" "$@"
 else
-  exec swaylock -e -F -c "${LOCK_INIT_COLOR:-282727}" \
+  exec swaylock -F -c "${LOCK_INIT_COLOR:-282727}" \
     --inside-ver-color   "${LOCK_INPUT_COLOR:-2b3328}" \
     --inside-wrong-color "${LOCK_FAIL_COLOR:-43242b}" "$@"
 fi

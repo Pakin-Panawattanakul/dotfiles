@@ -12,6 +12,7 @@ exec brightnessctl set 50%
 #exec udiskie &
 #exec autotiling &
 exec $HOME/Scripts/random-wallpaper.sh &
+#exec swaybg -i /usr/share/wallpapers/JoyInksplat/contents/images/1920x1080.svg &
 exec $HOME/Scripts/low_battery.sh &
 exec gammastep -l 15.87:100.99 -m wayland -b 1:0.9 &
 exec flatpak run com.synology.SynologyDrive &
@@ -21,15 +22,15 @@ exec /usr/libexec/xfce-polkit &
 ### Idle configuration : man swayidle
 exec swayidle -w \
   timeout 1800 '$HOME/Scripts/lock.sh' \
-  timeout 3600 'systemctl suspend' \
   before-sleep '$HOME/Scripts/lock.sh -f' &
+#timeout 3600 'systemctl suspend' \ # i remove suspend because i want to ssh into it
 
 ########################################
 # Outputs
 ########################################
 
 set $firstMonitor "eDP-1"
-set $secondMonitor "DP-5" 
+set $secondMonitor "DP-3" 
 #output * bg $wallpaper fill # now use random-wallpaper instead
 #output * 
 
@@ -97,14 +98,14 @@ for_window [app_id="btop"] fullscreen enable
 assign [app_id="spotify"] workspace 7
 assign [app_id="vesktop"] workspace 8
 assign [app_id="discord"] workspace 8
-assign [app_id="Thunderbird"] workspace 9
+assign [app_id="thunderbird"] workspace 9
 
 # Dual screen 
- workspace 1 output $secondMonitor 
- workspace 2 output $secondMonitor 
- workspace 3 output $secondMonitor 
- workspace 4 output $secondMonitor 
- workspace 5 output $secondMonitor 
+ workspace 1 output $secondMonitor $firstMonitor 
+ workspace 2 output $secondMonitor $firstMonitor 
+ workspace 3 output $secondMonitor $firstMonitor 
+ workspace 4 output $secondMonitor $firstMonitor 
+ workspace 5 output $secondMonitor $firstMonitor 
  workspace 6 output $firstMonitor 
  workspace 7 output $firstMonitor 
  workspace 8 output $firstMonitor 
